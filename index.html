@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f5f6f0"><meta name="apple-mobile-web-app-capable" content="yes"><title>Ma semaine · Sortir du brouillard</title>
+<style>
+:root{--ink:#202e29;--quiet:#52635a;--paper:#f5f6f0;--card:#fff;--line:#dce4da;--accent:#275344;--dark:#20382d;--sage:#d9e6d8}*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px system-ui,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{outline-offset:4px}button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 13px;background:white}button:hover{border-color:var(--accent)}a{color:var(--accent)}input:not([type=checkbox]),select,textarea{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcf9}input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px;flex:none}textarea{min-height:85px;resize:vertical}.shell{max-width:1080px;margin:auto;padding:24px clamp(14px,5vw,55px) 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:17px}.brand{font:600 27px Georgia,serif}.brand i{font-style:normal;color:var(--accent);margin-right:9px}.top a{font-size:14px}.hero{border-radius:23px;padding:clamp(23px,5vw,44px);background:radial-gradient(ellipse at 98% 0%,#466d55,transparent 66%),var(--dark);color:white}.hero p{margin:0;color:#e6eee1}.hero h1{font:400 clamp(35px,7vw,60px) Georgia,serif;margin:7px 0 10px}.nav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}.primary,.nav [aria-current=page],.days [aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0;margin-bottom:14px}.grid>.card{margin:0}h2,h3{font-family:Georgia,serif;font-weight:500;margin:0 0 12px}h2{font-size:27px}h3{font-size:21px}p{line-height:1.5}.muted,.meta{color:var(--quiet);font-size:14px}.meta{margin:0 0 7px}.weekbar,.row,.inline{display:flex;align-items:center;gap:8px}.weekbar{justify-content:space-between;margin-bottom:9px}.row{padding:6px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row label,.checks label{display:flex;align-items:center;gap:8px;min-height:43px}.row label{flex:1;overflow-wrap:anywhere}.row :checked+span{text-decoration:line-through}.inline input{flex:1}.inline button{flex:none}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:14px}.days button{padding:6px 1px;font-size:13px}.days b{display:block;font-size:19px}.fields,.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}.field{display:grid;gap:5px;margin-bottom:10px}.field span{font-size:14px}.soft{background:var(--sage);border-radius:10px;padding:10px 12px;margin:0 0 14px}.stack{display:grid;gap:11px}.meter{width:100%;height:10px;accent-color:var(--accent);display:block;margin:9px 0}.narrow{max-width:155px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.toolbar select,.toolbar input{width:auto;max-width:100%}.toolbar h2{margin:0}details{margin-top:13px}summary{cursor:pointer;color:var(--accent);padding:5px 0}dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0}dd{margin:0;font-variant-numeric:tabular-nums}footer{margin-top:20px}dialog{max-width:min(440px,calc(100% - 28px));border:1px solid var(--line);border-radius:18px;padding:20px}dialog::backdrop{background:#17281f99}#view{overflow-wrap:anywhere}@media(max-width:680px){.grid{grid-template-columns:1fr}.nav button{padding:8px 9px}.shell{padding-top:16px}.card{padding:14px}}
+</style></head><body>
+<div class="shell">
+<header class="top"><div class="brand"><i aria-hidden="true">✦</i>L’Atelier</div><a id="notion" target="_blank" rel="noopener">Mon année 2027 dans Notion</a></header>
+<section class="hero"><p id="hero-date"></p><h1>Ma semaine · Sortir du brouillard</h1><p>La prochaine petite action, à ton rythme.</p></section>
+<nav class="nav" id="nav" aria-label="Navigation"></nav>
+<main id="view" aria-label="Contenu"><p>Chargement du programme…</p><noscript>Ouvre ce site depuis Safari avec ton adresse GitHub Pages pour activer les fonctionnalités interactives.</noscript></main>
+<footer class="muted"><p id="status" role="status">Modifications enregistrées dans ce navigateur.</p><p>Point de départ importé de Notion le 23 novembre 2026.</p></footer>
+</div>
+<dialog id="edit"><form id="edit-form"><h2>Modifier la tâche</h2><label class="field"><span>Intitulé</span><input name="title" required maxlength="140"></label><label class="field"><span>Jour</span><input name="date" type="date" required></label><button class="primary">Enregistrer</button> <button type="button" id="cancel">Annuler</button> <button type="button" id="delete">Supprimer</button></form></dialog>
+<script type="application/json" id="seed">{"days":{"2026-12-03":{"Rendez-vous clé":"Formation Artora 17h30"},"2026-11-23":{"Mouvement":true,"Humeur":"Positive","Cigarettes":1,"Joints":3},"2026-11-22":{"Humeur":"Négative","Joints":5},"2026-11-21":{"Mouvement":true,"Humeur":"Positive","Poids (kg)":91,"Joints":3,"Kétamine (g)":1},"2026-11-20":{"Humeur":"Négative","Joints":6},"2026-11-19":{"Humeur":"Négative","Poids (kg)":91.1,"Joints":4},"2026-11-18":{"Humeur":"Positive","Poids (kg)":90.7,"Joints":1,"Kétamine (g)":4},"2026-11-17":{"Marche":true,"Humeur":"Positive","Poids (kg)":91.2,"Cigarettes":2,"Joints":2,"Kétamine (g)":2},"2026-11-16":{"Humeur":"Positive","Poids (kg)":91.8,"Joints":2},"2026-11-15":{"Humeur":"Positive","Joints":3},"2026-11-14":{"Humeur":"Positive","Joints":3,"Kétamine (g)":1},"2026-11-13":{"Sport / yoga":true,"Humeur":"Positive","Rendez-vous clé":"Infirmières 11h30 · Psy 15h","Pas":682,"Poids (kg)":91,"Cigarettes":1,"Joints":4,"Kétamine (g)":0},"2026-11-12":{"Journée mini":true,"Humeur":"Positive","Pas":100,"Poids (kg)":91.2,"Joints":4,"Kétamine (g)":0},"2026-11-11":{"Humeur":"Négative","Cigarettes":0,"Joints":4}},"habits":["Marche","Mouvement","Sport / yoga","Lecture","Bible","Création","Écriture","Journée mini"],"priorities":[{"title":"Clarifier mes dates de versement et mes droits (CPAM, assistante sociale du CMP) avant toute décision sur mon contrat","done":false},{"title":"3 marches de 15 minutes","done":false},{"title":"1 expo ou 1 documentaire","done":false}],"projects":[{"url":"https://app.notion.com/p/4164007c7ec8810788d7d6650e9a89fe","Projet":"Reprendre un suivi TDAH / psychiatrique","Axe":"Vie","Statut":"À démarrer","Prochaine étape":"Mettre de côté 200 € avant de reprendre rendez-vous avec le psychiatre qui avait prescrit la Ritaline."},{"url":"https://app.notion.com/p/4164007c7ec8810ab76edd6bb8706e8b","Projet":"Acheter une tablette / liseuse","Axe":"Culture","Statut":"À démarrer","Prochaine étape":"Prévoir 230 € de budget avant l’achat sur Amazon."},{"url":"https://app.notion.com/p/4154007c7ec881169098d70285025dbd","Projet":"🔗 LinkedIn et CV à jour","Axe":"Carrière","Statut":"Idée","Prochaine étape":"LinkedIn en janvier, CV en février","date:Échéance:start":"2027-02-28"},{"url":"https://app.notion.com/p/4154007c7ec8811987c3d1a3b45b4a39","Projet":"🏠 Trouver un appartement","Axe":"Vie","Statut":"Idée","Prochaine étape":"Fixer le loyer maximum"},{"url":"https://app.notion.com/p/4154007c7ec88144bbdbdbb1ca1c0454","Projet":"🏺 Argile et poterie","Axe":"Création","Statut":"Idée","Prochaine étape":"Tester le kit pottery amazon "},{"url":"https://app.notion.com/p/4154007c7ec8815b90e7d6bdd01267f4","Projet":"🎙 Podcast sur l'art et la philo","Axe":"Création","Statut":"Idée","Prochaine étape":"Trouver le nom et 3 premiers sujets"},{"url":"https://app.notion.com/p/4154007c7ec881649ff7ee28a2c17bab","Projet":"🌍 Association Art Explora","Axe":"Culture","Statut":"À démarrer","Prochaine étape":"Se renseigner sur la façon de la rejoindre","date:Échéance:start":"2027-01-31"},{"url":"https://app.notion.com/p/4154007c7ec8817c94f2fcb419047753","Projet":"🎓 Formation conférencière","Axe":"Carrière","Statut":"À démarrer","Prochaine étape":"Choisir la formation et sa date de début","date:Échéance:start":"2026-12-31"},{"url":"https://app.notion.com/p/4154007c7ec8818187bedcdc8c1ace5e","Projet":"💼 Emploi stable","Axe":"Carrière","Statut":"Idée","Prochaine étape":"Démarrer en mars : 5 candidatures par semaine","date:Échéance:start":"2027-03-31"},{"url":"https://app.notion.com/p/4154007c7ec8819a9c00e9fb99db213b","Projet":"🎤 Oral d’une heure  pour Artora","Axe":"Carrière","Statut":"À démarrer","Prochaine étape":"Louis XIV et les arts, 13 pages à apprendre"},{"url":"https://app.notion.com/p/4154007c7ec8819c9073d7ccaa067736","Projet":"🌏 Voyage d'un mois (Asie ou Amérique latine)","Axe":"Vie","Statut":"Idée","Prochaine étape":"Choisir la destination et la période idéale"},{"url":"https://app.notion.com/p/4154007c7ec881a196e1fd03190c6a6b","Projet":"✍️ Écriture d'essais","Axe":"Création","Statut":"Idée","Prochaine étape":"1 texte court par mois"},{"url":"https://app.notion.com/p/4154007c7ec881f7b0d3d01061cd990e","Projet":"🧾 Auto-entreprise (pour Artora)","Axe":"Carrière","Statut":"À démarrer","Prochaine étape":"Avant de démarrer : vérifier avec la CPAM ce qui est autorisé pendant mes IJ, puis voir les démarches","date:Échéance:start":"2026-12-31"}],"goals":[{"url":"https://app.notion.com/p/4164007c7ec8812881fdc30e57af9eb5","Objectif":"📖 Bible — psaumes entiers découverts","Mois":"Jan 2027","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec8816395e7c91523068da5","Objectif":"📖 Bible — psaumes entiers découverts","Mois":"Déc 2026","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec881c79214fff33e47dc4c","Objectif":"📖 Bible — psaumes entiers découverts","Mois":"Nov 2026","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec881f6be85c1be7285d6d1","Objectif":"📖 Bible — psaumes entiers découverts","Mois":"Mars 2027","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec881f7ba64ce48c473a09d","Objectif":"📖 Bible — psaumes entiers découverts","Mois":"Fév 2027","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec88169858df8cf6b561dba","Objectif":"🎬 Documentaires vus","Mois":"Mars 2027","Domaine":"Culture","Réalisé":0,"Cible":8},{"url":"https://app.notion.com/p/4164007c7ec8816e9285c4368c9c85af","Objectif":"🖼 Expos visitées","Mois":"Fév 2027","Domaine":"Culture","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec8819884f7f72e0f48e6c3","Objectif":"🖼 Expos visitées","Mois":"Mars 2027","Domaine":"Culture","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec8810fadaed846fbb8d3eb","Objectif":"🧘 Séances de mouvement (yoga, danse, muscu)","Mois":"Fév 2027","Domaine":"Corps","Réalisé":0,"Cible":8},{"url":"https://app.notion.com/p/4164007c7ec881159b3dfd1d3a99a63e","Objectif":"📚 Livres lus","Mois":"Fév 2027","Domaine":"Culture","Réalisé":0,"Cible":3},{"url":"https://app.notion.com/p/4164007c7ec8811eb4f3ff92b54f03e5","Objectif":"🎤 Conférences données","Mois":"Mars 2027","Domaine":"Carrière","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec8812c8aaffb99ea4942e7","Objectif":"🧾 Points budget hebdomadaires","Mois":"Mars 2027","Domaine":"Argent","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec8812c93c4c34a06480130","Objectif":"🚶 Jours de marche (10 min mini)","Mois":"Fév 2027","Domaine":"Corps","Réalisé":0,"Cible":20},{"url":"https://app.notion.com/p/4164007c7ec8815196d5e42bdc4e65b0","Objectif":"🧘 Séances de mouvement (yoga, danse, muscu)","Mois":"Mars 2027","Domaine":"Corps","Réalisé":0,"Cible":10},{"url":"https://app.notion.com/p/4164007c7ec881609206c8e102d81972","Objectif":"📄 CV actualisé","Mois":"Fév 2027","Domaine":"Carrière","Réalisé":0,"Cible":1},{"url":"https://app.notion.com/p/4164007c7ec88174a9e1fedd04c6dee6","Objectif":"💼 Candidatures ciblées","Mois":"Mars 2027","Domaine":"Carrière","Réalisé":0,"Cible":20},{"url":"https://app.notion.com/p/4164007c7ec88187a1a8f0c0dd2d3be2","Objectif":"📚 Livres lus","Mois":"Mars 2027","Domaine":"Culture","Réalisé":0,"Cible":3},{"url":"https://app.notion.com/p/4164007c7ec881918b7fccf3d721db4e","Objectif":"🚶 Jours de marche (10 min mini)","Mois":"Mars 2027","Domaine":"Corps","Réalisé":0,"Cible":20},{"url":"https://app.notion.com/p/4164007c7ec881a1a7a5d475fbd77e76","Objectif":"🧾 Points budget hebdomadaires","Mois":"Fév 2027","Domaine":"Argent","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4164007c7ec881b69727d4b4d60093e0","Objectif":"🎤 Conférences données","Mois":"Fév 2027","Domaine":"Carrière","Réalisé":0,"Cible":2},{"url":"https://app.notion.com/p/4164007c7ec881fb93fae9b509cedeff","Objectif":"🎬 Documentaires vus","Mois":"Fév 2027","Domaine":"Culture","Réalisé":0,"Cible":8},{"url":"https://app.notion.com/p/4154007c7ec88108a923e0d878370753","Objectif":"🖼 Expos visitées","Mois":"Jan 2027","Domaine":"Culture","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4154007c7ec881099a75f9c5e70fdd83","Objectif":"🏺 Sessions de création (argile, peinture, digital)","Mois":"Déc 2026","Domaine":"Création","Réalisé":0,"Cible":3},{"url":"https://app.notion.com/p/4154007c7ec88109b694dbcbc56ed649","Objectif":"✍️ Sessions d'écriture (30 min)","Mois":"Nov 2026","Domaine":"Création","Réalisé":0,"Cible":2},{"url":"https://app.notion.com/p/4154007c7ec881209f95f97336124eaf","Objectif":"🖼 Expos visitées","Mois":"Nov 2026","Domaine":"Culture","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4154007c7ec881219006e2834e4c4a5b","Objectif":"📚 Livres lus","Mois":"Jan 2027","Domaine":"Culture","Réalisé":0,"Cible":3},{"url":"https://app.notion.com/p/4154007c7ec88121aa81da3b47e75832","Objectif":"🧾 Points budget hebdomadaires","Mois":"Nov 2026","Domaine":"Argent","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4154007c7ec8813fb432fc516386be67","Objectif":"📚 Livres lus","Mois":"Déc 2026","Domaine":"Culture","Réalisé":0,"Cible":3},{"url":"https://app.notion.com/p/4154007c7ec88151b5d7c49a51910760","Objectif":"🎬 Documentaires vus","Mois":"Nov 2026","Domaine":"Culture","Réalisé":1,"Cible":4},{"url":"https://app.notion.com/p/4154007c7ec881559ad3ce35318ba6d1","Objectif":"✍️ Sessions d'écriture (30 min)","Mois":"Déc 2026","Domaine":"Création","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4154007c7ec8815e97ddd0d2a4b42dd3","Objectif":"🎓 Étapes franchies (formation, statut, oral Artora)","Mois":"Déc 2026","Domaine":"Carrière","Réalisé":0,"Cible":3},{"url":"https://app.notion.com/p/4154007c7ec88176939bd4c0132f17b2","Objectif":"🚶 Jours de marche (10 min mini)","Mois":"Déc 2026","Domaine":"Corps","Réalisé":0,"Cible":20},{"url":"https://app.notion.com/p/4154007c7ec8817eba33ff8f80a2898d","Objectif":"🏺 Sessions de création (argile, peinture, digital)","Mois":"Nov 2026","Domaine":"Création","Réalisé":0,"Cible":1},{"url":"https://app.notion.com/p/4154007c7ec88180a03eee6d94282dd2","Objectif":"🖼 Expos visitées","Mois":"Déc 2026","Domaine":"Culture","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4154007c7ec8818ba3eef1ffbde19fc6","Objectif":"🧘 Séances de mouvement (yoga, danse, muscu)","Mois":"Déc 2026","Domaine":"Corps","Réalisé":0,"Cible":10},{"url":"https://app.notion.com/p/4154007c7ec8818e90ffe00148c9ee45","Objectif":"👟 Sorties de course (programme 0 à 5 km)","Mois":"Jan 2027","Domaine":"Corps","Réalisé":0,"Cible":8},{"url":"https://app.notion.com/p/4154007c7ec88194bdcdcf415712fa68","Objectif":"🚶 Jours de marche (10 min mini)","Mois":"Nov 2026","Domaine":"Corps","Réalisé":1,"Cible":15},{"url":"https://app.notion.com/p/4154007c7ec881b2b119cb4174780d0d","Objectif":"🧘 Séances de mouvement (yoga, danse, muscu)","Mois":"Jan 2027","Domaine":"Corps","Réalisé":0,"Cible":8},{"url":"https://app.notion.com/p/4154007c7ec881b4b86ad33c294d508e","Objectif":"🏺 Sessions de création (argile, peinture, digital)","Mois":"Jan 2027","Domaine":"Création","Réalisé":0,"Cible":6},{"url":"https://app.notion.com/p/4154007c7ec881be8e9ee97939576665","Objectif":"📚 Livres lus","Mois":"Nov 2026","Domaine":"Culture","Réalisé":0,"Cible":2},{"url":"https://app.notion.com/p/4154007c7ec881bfbf53dd47ec3e9821","Objectif":"🧘 Séances de mouvement (yoga, danse, muscu)","Mois":"Nov 2026","Domaine":"Corps","Réalisé":1,"Cible":6},{"url":"https://app.notion.com/p/4154007c7ec881c38ef0c391d2f9af0d","Objectif":"✍️ Sessions d'écriture (30 min)","Mois":"Jan 2027","Domaine":"Création","Réalisé":0,"Cible":8},{"url":"https://app.notion.com/p/4154007c7ec881ce8a0cec8d18d6cd3d","Objectif":"🚶 Jours de marche (10 min mini)","Mois":"Jan 2027","Domaine":"Corps","Réalisé":0,"Cible":25},{"url":"https://app.notion.com/p/4154007c7ec881da8598df33e58c1f2e","Objectif":"🎬 Documentaires vus","Mois":"Déc 2026","Domaine":"Culture","Réalisé":0,"Cible":8},{"url":"https://app.notion.com/p/4154007c7ec881e9bec9d5e854ada79e","Objectif":"🎤 Conférences données","Mois":"Jan 2027","Domaine":"Carrière","Réalisé":0,"Cible":2},{"url":"https://app.notion.com/p/4154007c7ec881f0b604d8095a877455","Objectif":"🎬 Documentaires vus","Mois":"Jan 2027","Domaine":"Culture","Réalisé":0,"Cible":8},{"url":"https://app.notion.com/p/4154007c7ec881faa59ae66b897e54cb","Objectif":"🧾 Points budget hebdomadaires","Mois":"Déc 2026","Domaine":"Argent","Réalisé":0,"Cible":4},{"url":"https://app.notion.com/p/4154007c7ec881fba1d8f97d19fa0a8a","Objectif":"🧾 Points budget hebdomadaires","Mois":"Jan 2027","Domaine":"Argent","Réalisé":0,"Cible":4}],"compass":[{"url":"https://app.notion.com/p/4164007c7ec881d2b58ff2532f67eed2","Indicateur":"📖 Bible — 4 psaumes par mois","Axe":"Vie","Statut":"À lancer","Réalisé":0,"Cible 2027":48,"Unité":"fois","Pourquoi ça compte":"Repère mensuel : découvrir 4 psaumes distincts, environ un par semaine, les relire et prendre le temps de les comprendre. La case Bible quotidienne indique simplement les jours de lecture ; elle ne compte pas les psaumes distincts."},{"url":"https://app.notion.com/p/4164007c7ec8819ba341d5101ac0f9ea","Indicateur":"Pièces en argile finalisées","Axe":"Création","Statut":"À lancer","Réalisé":0,"Cible 2027":12,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Une pièce aboutie par mois, photographiée si tu le souhaites : construire petit à petit ta collection personnelle."},{"url":"https://app.notion.com/p/4164007c7ec881c5b6bcfde325077b93","Indicateur":"Atelier terre — séances","Axe":"Création","Statut":"À lancer","Réalisé":0,"Cible 2027":24,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Deux moments par mois pour apprivoiser l’argile, même courts. Le premier trimestre sert à explorer, sans exigence de résultat."},{"url":"https://app.notion.com/p/4164007c7ec881debdeaedd4566c29fa","Indicateur":"🎞 Films vus avec intention","Axe":"Culture","Statut":"À lancer","Réalisé":0,"Cible 2027":144,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Trois films par mois pour nourrir ton regard, ton plaisir de cinéma et tes futures idées d'écriture."},{"url":"https://app.notion.com/p/4164007c7ec88106b432db870f0f27e2","Indicateur":"🏃 Jours avec mouvement","Axe":"Corps","Statut":"À lancer","Réalisé":0,"Cible 2027":144,"Unité":"jours","Point de départ":0,"Pourquoi ça compte":"Construire une relation durable au corps, sans logique de punition."},{"url":"https://app.notion.com/p/4164007c7ec88112956bcc259e22b82e","Indicateur":"🎤 Conférences Artora données","Axe":"Carrière","Statut":"À lancer","Réalisé":0,"Cible 2027":30,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Installer progressivement une activité qui te ressemble."},{"url":"https://app.notion.com/p/4164007c7ec88116a70eede5b5fa8447","Indicateur":"🎙 Épisodes ou pilotes de podcast","Axe":"Création","Statut":"À lancer","Réalisé":0,"Cible 2027":4,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Commencer petit : une voix et des sujets avant une grande ambition."},{"url":"https://app.notion.com/p/4164007c7ec88121ae63eca3ed302510","Indicateur":"🎬 Documentaires vus","Axe":"Culture","Statut":"À lancer","Réalisé":0,"Cible 2027":96,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Garder une culture vivante et variée."},{"url":"https://app.notion.com/p/4164007c7ec88159a2e2c525a303bc74","Indicateur":"✍️ Textes / essais terminés","Axe":"Création","Statut":"À lancer","Réalisé":0,"Cible 2027":6,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Donner une forme à ce que tu penses."},{"url":"https://app.notion.com/p/4164007c7ec88187b12ef957c9103c09","Indicateur":"💶 Solde disponible","Axe":"Argent","Statut":"À lancer","Réalisé":-325,"Cible 2027":0,"Unité":"€","Point de départ":-325,"Pourquoi ça compte":"Premier seuil : sortir du découvert avant de parler d'épargne."},{"url":"https://app.notion.com/p/4164007c7ec88189b7d8f92ec270e4df","Indicateur":"💛 Épargne de précaution","Axe":"Argent","Statut":"À lancer","Réalisé":0,"Cible 2027":300,"Unité":"€","Point de départ":0,"Pourquoi ça compte":"Un premier matelas symbolique, à ajuster dès que les revenus se stabilisent."},{"url":"https://app.notion.com/p/4164007c7ec881a6a88cd6b1da41167f","Indicateur":"🥾 Sorties nature / randonnées","Axe":"Vie","Statut":"À lancer","Réalisé":0,"Cible 2027":12,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Retrouver du dehors et de l'air, au moins une fois par mois."},{"url":"https://app.notion.com/p/4164007c7ec881b6aadfcc949f50ab69","Indicateur":"📚 Livres lus","Axe":"Culture","Statut":"À lancer","Réalisé":0,"Cible 2027":36,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Lire assez pour nourrir le regard sans transformer la culture en devoir."},{"url":"https://app.notion.com/p/4164007c7ec881cb9826c64953768a50","Indicateur":"🖼 Expos ou musées visités","Axe":"Culture","Statut":"À lancer","Réalisé":0,"Cible 2027":48,"Unité":"fois","Point de départ":0,"Pourquoi ça compte":"Deux rendez-vous avec l'art par mois : plaisir et matière pour Artora."},{"url":"https://app.notion.com/p/4164007c7ec881dc8affc8c9101b138a","Indicateur":"👟 Courir 5 km","Axe":"Corps","Statut":"À lancer","Réalisé":0,"Cible 2027":5,"Unité":"km","Point de départ":0,"Pourquoi ça compte":"Une ligne d'horizon concrète pour la course."}],"culture":[{"url":"https://app.notion.com/p/4164007c7ec880329612c3eb986b27ce","Titre":"\u003cb>Moi et le trouble borderline \\| Psycho \\| ARTE\u003c/b>","Type":"Documentaire","Statut":"Terminé","date:Date:start":"2026-11-19","Note sur 5":3.5,"Mon avis":""}],"reviews":[{"url":"https://app.notion.com/p/4154007c7ec881d19ba7dadca58a55af","Bilan":"Bilan de novembre 2026","date:Mois:start":"2026-11-30","Ce qui a marché":"","À ajuster":"","À lâcher":"","3 priorités du mois suivant":""}],"finance":[{"url":"https://app.notion.com/p/4164007c7ec8811f994ed327c10f88fc","Période":"Relevé du 2 octobre au 2 novembre 2026","Solde début (€)":-282.41,"Solde fin (€)":-300.07,"Entrées CPAM (€)":1292.56,"Retraits espèces (€)":1050,"Dépenses carte / prélèvements (€)":247.32,"Décision du mois":"Suivre les retraits en espèces dans la journée concernée, puis comparer au relevé en fin de mois — sans masquer la réalité, sans la transformer en jugement."}],"notion":"https://app.notion.com/p/4154007c7ec88186bd97f65954c0455f?pvs=204"}</script>
+<script>
+const seed = JSON.parse(document.getElementById('seed').textContent);
+const $ = id => document.getElementById(id);
+const key = 'atelier-2027-v1';
+function load(name, fallback) {
+  try {return JSON.parse(localStorage.getItem(name)) ?? fallback;} catch {return fallback;}
+}
+const previous = load('atelier-demo-v1', {});
+const state = load(key,{days:{},tasks:previous.tasks??[],notes:previous.notes??{},priorities:{},projects:{},scores:{},reviews:{},money:{},culture:[]});
+function save() {
+  try {localStorage.setItem(key,JSON.stringify(state));$('status').textContent='Modifications enregistrées dans ce navigateur.';}
+  catch {$('status').textContent='Les modifications restent en mémoire jusqu’à la fermeture de cette page.';}
+}
+function el(tag, text, className) {
+  const node=document.createElement(tag);
+  if(text != null) node.textContent=text;
+  if(className) node.className=className;
+  return node;
+}
+function button(label, action, className) {
+  const node=el('button',label,className);
+  node.type='button';node.onclick=action;
+  return node;
+}
+function block(parent, title) {
+  const node=el('section',null,'card');
+  if(title) node.append(el('h2',title));
+  parent.append(node);return node;
+}
+function field(parent,label,value,onChange,type='text',options=[]) {
+  const tag=type==='textarea'?'textarea':type==='select'?'select':'input';
+  const wrapper=el('label',null,'field');
+  const input=el(tag);
+  if(tag==='input') input.type=type;
+  if(type==='number') input.step='any';
+  for(const option of options) input.append(el('option',option));
+  if(value!=null) input.value=value;
+  input.addEventListener(tag==='textarea'||type==='text'?'input':'change',()=>{
+    if(!input.validity.valid) return;
+    onChange(type==='number'&&input.value!==''?Number(input.value):input.value);
+    save();
+  });
+  wrapper.append(el('span',label),input);parent.append(wrapper);return input;
+}
+function checkbox(parent,title,checked,onChange) {
+  const label=el('label');const input=el('input');
+  input.type='checkbox';input.checked=Boolean(checked);
+  input.onchange=()=>{onChange(input.checked);save();};
+  label.append(input,el('span',title));parent.append(label);
+}
+function link(url) {
+  const a=el('a','Ouvrir dans Notion','muted');a.href=url;a.target='_blank';a.rel='noopener';return a;
+}
+function group(parent,className) {
+  const node=el('div',null,className);parent.append(node);return node;
+}
+function dateKey(date) {
+  return [date.getFullYear(),date.getMonth()+1,date.getDate()].map((n,i)=>String(n).padStart(i?2:4,'0')).join('-');
+}
+function shift(date,days){const copy=new Date(date);copy.setDate(copy.getDate()+days);return copy;}
+const fmt=(date,options)=>new Intl.DateTimeFormat('fr-FR',options).format(date);
+const full=date=>fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const monthName=id=>fmt(new Date(id+'-01T12:00:00'),{month:'long',year:'numeric'});
+const strip=s=>(s??'').replace(/<\/?b>/g,'').replace(/\\+\|/g,'|');
+const monthIds={'Nov 2026':'2026-11','Déc 2026':'2026-12','Jan 2027':'2027-01','Fév 2027':'2027-02','Mars 2027':'2027-03'};
+const tabs={'Semaine':week,'Projets':projects,'Objectifs':goals,'Culture':culture,'Bilans':reviews};
+let selected=new Date('2026-12-07T12:00:00'), tab='Semaine', filter='Tous les axes', month=dateKey(selected).slice(0,7), editing=null;
+if(!Object.values(monthIds).includes(month)) month='2026-11';
+$('notion').href=seed.notion;
+$('hero-date').textContent=full(selected);
+function render() {
+  $('nav').replaceChildren();
+  for(const name of Object.keys(tabs)){
+    const control=button(name,()=>{tab=name;render();$('nav').querySelector('[aria-current]').focus();});
+    if(name===tab) control.setAttribute('aria-current','page');
+    $('nav').append(control);
+  }
+  $('view').replaceChildren();
+  tabs[tab]($('view'));
+}
+function week(view) {
+  const date=dateKey(selected);
+  const monday=shift(selected,-((selected.getDay()+6)%7));
+  const weekbar=group(view,'weekbar');
+  const prev=button('‹',()=>{selected=shift(selected,-7);render();$('back-week').focus();});
+  prev.id='back-week';prev.setAttribute('aria-label','Semaine précédente');
+  const next=button('›',()=>{selected=shift(selected,7);render();$('next-week').focus();});
+  next.id='next-week';next.setAttribute('aria-label','Semaine suivante');
+  weekbar.append(prev,el('strong',fmt(monday,{day:'numeric',month:'short'})+' – '+fmt(shift(monday,6),{day:'numeric',month:'short'})),next);
+  const days=group(view,'days');
+  for(let i=0;i<7;i++){
+    const day=shift(monday,i), id=dateKey(day);
+    const action=button(fmt(day,{weekday:'short'}).replace('.',''),()=>{selected=day;render();$(id).focus();});
+    action.id=id;action.setAttribute('aria-pressed',String(id===date));action.setAttribute('aria-label',full(day));
+    action.append(el('b',day.getDate()));days.append(action);
+  }
+  if(date >= '2026-12-07' && date <= '2026-12-13') recovery(view,date); else weeklyGoals(view,monday);
+  const table=group(view,'grid');
+  const todo=block(table,'Agenda');
+  todo.append(el('p',full(selected),'meta'));
+  todo.append(button('Aujourd’hui',()=>{selected=new Date();render();$(dateKey(selected)).focus();}));
+  const shown=state.tasks.filter(task=>task.date===date);
+  const day={...seed.days[date],...state.days[date]};
+  if(day['Rendez-vous clé']) todo.append(el('p',day['Rendez-vous clé'],'soft'));
+  if(!shown.length) todo.append(el('p','Aucune tâche prévue.','muted'));
+  for(const task of shown){
+    const row=group(todo,'row');checkbox(row,task.title,task.done,done=>{task.done=done;});
+    row.append(button('Modifier',()=>editTask(task)));
+  }
+  const form=el('form',null,'inline');const input=el('input');
+  input.placeholder='Nouvelle tâche';input.required=true;input.maxLength=140;input.setAttribute('aria-label','Nouvelle tâche');
+  const add=el('button','Ajouter','primary');form.append(input,add);
+  form.onsubmit=e=>{e.preventDefault();if(!input.value.trim())return;state.tasks.push({id:uid(),date,title:input.value.trim(),done:false});save();render();$('view').querySelector('form input').focus();};
+  todo.append(form);
+  const ritual=block(table,'Rituel du soir');
+  ritual.append(el('p','Journée mini · une seule case peut suffire.','soft'));
+  const change=(field,value)=>{(state.days[date]??={})[field]=value;};
+  const moods=['','🌤 Positive','🌧 Négative'];
+  if(day.Humeur&&!moods.includes(day.Humeur)) moods.push(day.Humeur);
+  field(ritual,'Humeur',day.Humeur,v=>change('Humeur',v),'select',moods);
+  const minutes=field(ritual,'Minutes d’activité (marche, sport…) ',day.activityMinutes,v=>{
+    change('activityMinutes',v);
+    updateWeekTotals(monday);
+  },'number');
+  minutes.min=0;minutes.max=1440;minutes.step=1;
+  const checklist=group(ritual,'checks');
+  for(const habit of seed.habits) checkbox(checklist,habit,day[habit],v=>change(habit,v));
+  field(ritual,'Ma petite victoire',state.notes[date],v=>{state.notes[date]=v;},'textarea');
+  const optional=el('details');optional.append(el('summary','Autres repères du jour'));ritual.append(optional);
+  field(optional,'Rendez-vous clé',day['Rendez-vous clé'],v=>change('Rendez-vous clé',v));
+  field(optional,'Passages bibliques lus',day['Passages bibliques lus'],v=>change('Passages bibliques lus',v));
+  const numbers=group(optional,'fields');
+  for(const label of ['Pas','Poids (kg)','Course (km)','Cigarettes','Joints','Kétamine (g)','Retraits espèces (€)']) field(numbers,label,day[label],v=>change(label,v),'number');
+}
+function weeklyGoals(view,monday){
+  const card=block(view,'Objectifs de la semaine');
+  const grid=group(card,'grid');
+  const film=group(grid,'stack');
+  film.append(el('strong','Voir au moins un film par jour'));
+  const filmTotal=el('div');filmTotal.id='film-total';filmTotal.setAttribute('aria-live','polite');
+  film.append(filmTotal,button('Ouvrir la Bibliothèque culture',()=>{tab='Culture';render();$('view').querySelector('input').focus();}));
+  const activity=group(grid,'stack');
+  activity.append(el('strong','Bouger au moins 30 minutes'));
+  const minutesTotal=el('div');minutesTotal.id='minutes-total';minutesTotal.setAttribute('aria-live','polite');
+  activity.append(minutesTotal,el('span','Additionne les minutes de marche, de sport ou d’une autre activité saisies chaque jour.','muted'));
+  updateWeekTotals(monday);
+}
+function updateWeekTotals(monday){
+  const start=dateKey(monday), end=dateKey(shift(monday,6));
+  const filmDays=new Set([...seed.culture,...state.culture].filter(entry=>{
+    const date=entry['date:Date:start'];
+    return entry.Type==='Film' && (state.reviews[entry.url]?.Statut??entry.Statut)==='Terminé' && date>=start && date<=end;
+  }).map(entry=>entry['date:Date:start']));
+  let minutes=0;
+  for(let day=0;day<7;day++){
+    const value=Number(state.days[dateKey(shift(monday,day))]?.activityMinutes);
+    if(Number.isInteger(value)&&value>=0&&value<=1440) minutes+=value;
+  }
+  $('film-total').textContent=filmDays.size+' / 7 jours avec au moins un film';
+  $('minutes-total').textContent=minutes+' / 30 min';
+}
+function uid(){return globalThis.crypto?.randomUUID?.()??String(Date.now())+Math.random();}
+function editTask(task){
+  editing=task;
+  $('edit-form').elements.title.value=task.title;
+  $('edit-form').elements.date.value=task.date;
+  $('edit').showModal();
+}
+$('edit-form').onsubmit=e=>{
+  e.preventDefault();
+  const title=e.currentTarget.elements.title.value.trim();
+  if(!title||!editing) return;
+  editing.title=title;editing.date=e.currentTarget.elements.date.value;
+  $('edit').close();save();render();
+};
+$('cancel').onclick=()=>$('edit').close();
+$('delete').onclick=()=>{
+  if(!editing||!confirm('Supprimer cette tâche ?')) return;
+  state.tasks=state.tasks.filter(task=>task.id!==editing.id);
+  $('edit').close();save();render();
+};
+function projects(view){
+  const bar=group(view,'toolbar');bar.append(el('h2','Projets et prochaines étapes'));
+  field(bar,'Axe',filter,v=>{filter=v;render();$('view').querySelector('select').focus();},'select',['Tous les axes',...new Set(seed.projects.map(p=>p.Axe))]);
+  const grid=group(view,'grid');
+  const sorted=[...seed.projects].sort((a,b)=>Number(!a.Projet.includes('Oral'))-Number(!b.Projet.includes('Oral')));
+  for(const entry of sorted.filter(p=>filter==='Tous les axes'||p.Axe===filter)){
+    const card=block(grid);
+    card.append(el('p',entry.Axe+(entry['date:Échéance:start']?' · '+fmt(new Date(entry['date:Échéance:start']+'T12:00:00'),{day:'numeric',month:'long',year:'numeric'}):''),'meta'),el('h3',entry.Projet));
+    const item=state.projects[entry.url]??={};
+    field(card,'Statut',item.status??entry.Statut,v=>{item.status=v;},'select',[...new Set(['Idée','À démarrer','En cours','Terminé',entry.Statut])]);
+    field(card,'Prochaine étape',item.step??entry['Prochaine étape'],v=>{item.step=v;},'textarea');
+    card.append(link(entry.url));
+  }
+}
+function monthPicker(view,title,draw){
+  const bar=group(view,'toolbar');bar.append(el('h2',title));
+  const select=el('select');select.setAttribute('aria-label','Mois');
+  for(const id of Object.values(monthIds).sort()){
+    const option=el('option',monthName(id));option.value=id;select.append(option);
+  }
+  select.value=month;select.onchange=()=>{month=select.value;draw();$('view').querySelector('select').focus();};
+  bar.append(select);
+}
+function counters(parent,rows,titleKey,targetKey){
+  const grid=group(parent,'grid');
+  for(const entry of rows){
+    const card=block(grid);
+    card.append(el('p',entry.Domaine??entry.Axe??'','meta'),el('h3',entry[titleKey]));
+    const target=entry[targetKey];
+    const baseline=target===0?(entry['Point de départ']??0):0;
+    const caption=el('p',null,'meta');
+    const bar=el('progress',null,'meter');bar.max=Math.max(1,target-baseline);bar.setAttribute('aria-label',entry[titleKey]);
+    function paint(value){caption.textContent=(value===''?'—':value)+' / '+target+(entry.Unité?' '+entry.Unité:'');bar.value=Math.max(0,Math.min(bar.max,Number(value)-baseline));}
+    paint(state.scores[entry.url]??entry['Réalisé']??'');
+    card.append(caption,bar);
+    field(card,'Réalisé',state.scores[entry.url]??entry['Réalisé'],v=>{state.scores[entry.url]=v;paint(v);},'number').className='narrow';
+    if(entry['Pourquoi ça compte'])card.append(el('p',entry['Pourquoi ça compte'],'muted'));
+    card.append(link(entry.url));
+  }
+}
+function goals(view){
+  monthPicker(view,'Objectifs du mois',render);
+  counters(view,seed.goals.filter(g=>monthIds[g.Mois]===month),'Objectif','Cible');
+  const annual=el('details');
+  annual.append(el('summary','Boussole 2027 · '+seed.compass.length+' repères'));view.append(annual);
+  counters(annual,seed.compass,'Indicateur','Cible 2027');
+}
+function culture(view){
+  const add=block(view,'Bibliothèque culture');
+  const form=el('form',null,'fields');const title=el('input'),type=el('select'),date=el('input');
+  title.required=true;title.placeholder='Titre';title.setAttribute('aria-label','Titre');
+  type.setAttribute('aria-label','Type');for(const item of ['Film','Documentaire','Livre','Exposition','Autre'])type.append(el('option',item));
+  date.type='date';date.value=dateKey(new Date());date.setAttribute('aria-label','Date');
+  const submit=el('button','Ajouter','primary');form.append(title,type,date,submit);add.append(form);
+  form.onsubmit=e=>{
+    e.preventDefault();if(!title.value.trim())return;
+    state.culture.push({id:uid(),Titre:title.value.trim(),Type:type.value,Statut:'Terminé','date:Date:start':date.value});
+    save();render();
+  };
+  const grid=group(view,'grid');
+  for(const entry of [...state.culture].reverse().concat(seed.culture)){
+    const card=block(grid);
+    const local=entry.id?entry:(state.reviews[entry.url]??={});
+    card.append(el('p',[entry.Type,entry['date:Date:start']].filter(Boolean).join(' · '),'meta'),el('h3',strip(entry.Titre)));
+    field(card,'Statut',local.Statut??entry.Statut,v=>{local.Statut=v;},'select',['À découvrir','En cours','Terminé']);
+    const rating=field(card,'Note sur 5',local['Note sur 5']??entry['Note sur 5'],v=>{if(v===''||(v>=0&&v<=5))local['Note sur 5']=v;},'number');
+    rating.min=0;rating.max=5;
+    field(card,'Mon avis',local['Mon avis']??entry['Mon avis'],v=>{local['Mon avis']=v;},'textarea');
+    if(entry.url) card.append(link(entry.url));
+  }
+}
+function reviews(view){
+  monthPicker(view,'Bilans',render);
+  const grid=group(view,'grid');
+  const review=block(grid,'Bilan de '+monthName(month));
+  const imported=seed.reviews.find(r=>r['date:Mois:start']?.startsWith(month));
+  const notes=state.reviews[month]??={};
+  for(const name of ['Ce qui a marché','À ajuster','À lâcher','3 priorités du mois suivant']) field(review,name,notes[name]??imported?.[name],v=>{notes[name]=v;},'textarea');
+  if(imported)review.append(link(imported.url));
+  const budget=block(grid,'Bilan de compte');
+  const saved=state.money[month]??={};
+  const bank=month==='2026-11'?seed.finance[0]:null;
+  if(bank) budget.append(el('p',bank.Période,'soft'));
+  const columns=group(budget,'fields');
+  for(const label of ['Solde début (€)','Solde fin (€)','Entrées CPAM (€)','Retraits espèces (€)','Dépenses carte / prélèvements (€)']) field(columns,label,saved[label]??bank?.[label],v=>{saved[label]=v;},'number');
+  field(budget,'Décision du mois',saved['Décision du mois']??bank?.['Décision du mois'],v=>{saved['Décision du mois']=v;},'textarea');
+  if(bank)budget.append(link(bank.url));
+  const tracking=block(view,'Suivi du mois');
+  const dates=Object.keys({...seed.days,...state.days}).filter(d=>d.startsWith(month));
+  const values=dates.map(d=>({...seed.days[d],...state.days[d]}));
+  const list=el('dl');
+  for(const name of ['Jours avec marche','Jours avec lecture biblique','Jours avec sport / yoga','Cigarettes','Joints','Kétamine (g)']){
+    const habits={'Jours avec marche':'Marche','Jours avec lecture biblique':'Bible','Jours avec sport / yoga':'Sport / yoga'};
+    const samples=values.map(v=>v[habits[name]??name]).filter(v=>v!==''&&v!=null);
+    const sum=habits[name]?samples.filter(Boolean).length:samples.reduce((total,v)=>total+Number(v),0);
+    list.append(el('dt',name),el('dd',habits[name]||samples.length?new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(sum):'—'));
+  }
+  tracking.append(list);
+}
+
+const plans=[
+['Retrouver mes repères','Ranger un petit espace','Explorer les pinceaux de Procreate','De quoi ai-je besoin pour aller mieux ?'],
+['Donner une forme au brouillard','Créer une esquisse abstraite','Écrire un poème court','Quelles sensations reviennent ?'],
+['Retrouver mon corps','Mobilité douce si je me sens bien','Lire quelques pages','Comment mon corps se sent-il ?'],
+['Ma signature artistique','Esquisser un visage asymétrique','Choisir quatre couleurs','Que signifie pour moi l’inconfort dans le confort ?'],
+['Nourrir mon esprit','Découvrir une œuvre','Faire le point avec mon équipe soignante','Qu’est-ce qui a éveillé ma curiosité ?'],
+['Construire quelque chose','Associer un poème à une illustration','Partager un moment avec un proche','De quoi suis-je satisfaite ?'],
+['Contempler le chemin','Messe ou prière selon mon énergie','Relire mon journal et faire le bilan','Qu’ai-je retrouvé cette semaine ?']];
+const measures=['Clarté mentale','Concentration','Humeur','Énergie','Présence au monde','Plaisir simple','Envie de consommer'];
+function recovery(view,date){
+ const index=Number(date.slice(-2))-7, plan=plans[index];
+ const all=state.recovery??={}; const d=all[date]??={checks:{},scores:{}};
+ const c=block(view,'Sortir du brouillard · Jour '+(index+1));
+ c.append(el('p',plan[0],'soft'),el('p','Une journée difficile ne remet pas en cause ton chemin. Priorité aux soins, aux repas réguliers et au repos.','muted'));
+ const items=['Hygiène et chambre aérée','Repas réguliers et hydratation','Marche douce selon mon état','Coloriage par couleur','Lecture sur Kindle','Journal','Prière ou Bible','Notion si utile',plan[1],plan[2]];
+ const progress=el('p');c.append(progress); const update=()=>progress.textContent=items.filter(t=>d.checks[t]).length+' / '+items.length+' activités réalisées (sans obligation)';update();
+ const checks=group(c,'checks');for(const t of items)checkbox(checks,t,d.checks[t],v=>{d.checks[t]=v;update()});
+ const grid=group(view,'grid'), a=block(grid,'Mon baromètre'), b=block(grid,'Mon journal');
+ a.append(el('p','0 = absent, 10 = très intense. Laisse vide si tu ne sais pas.','muted'));
+ for(const m of measures)field(a,m,d.scores[m]??'',v=>{d.scores[m]=v;draw()},'select',['',...Array.from({length:11},(_,i)=>String(i))]);
+ field(a,'Sommeil (heures)',d.sleep,v=>d.sleep=v,'number');
+ field(a,'Consommation réelle / observations',d.consumption,v=>d.consumption=v,'textarea');
+ a.append(el('p','Parle de la réduction à ton équipe soignante dès que possible. Ne change pas seule tes médicaments. Évite les mélanges avec alcool ou sédatifs.','soft'));
+ b.append(el('p',plan[3],'soft'));field(b,'Écriture libre',d.journal,v=>d.journal=v,'textarea');field(b,'Mon moment de lucidité',d.moment,v=>d.moment=v,'textarea');field(b,'Poème / idée artistique',d.art,v=>d.art=v,'textarea');field(b,'Livre, film ou œuvre',d.culture,v=>d.culture=v);
+ const chart=block(view,'Évolution sur sept jours');const graph=el('div');chart.append(graph);
+ function draw(){graph.replaceChildren();const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 340 190');svg.style.width='100%';svg.setAttribute('role','img');svg.setAttribute('aria-label','Évolution de la clarté mentale et de l’envie de consommer');
+ function line(tag,attrs){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);svg.append(n);return n;}
+ for(let j=0;j<=10;j+=2){let y=155-j*13;line('line',{x1:30,x2:325,y1:y,y2:y,stroke:'#d9ddd5'});line('text',{x:5,y:y+4,'font-size':10,fill:'currentColor'}).textContent=j;}
+ for(let i=0;i<7;i++)line('text',{x:32+i*47,y:175,'font-size':11,fill:'currentColor'}).textContent=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'][i];
+ for(const [m,color] of [['Clarté mentale','#52765b'],['Envie de consommer','#b46d53']]){let prev=null;for(let i=0;i<7;i++){const v=all['2026-12-'+String(i+7).padStart(2,'0')]?.scores?.[m];if(v==null||v===''){prev=null;continue;}const x=40+i*47,y=155-Number(v)*13;if(prev)line('line',{x1:prev[0],y1:prev[1],x2:x,y2:y,stroke:color,'stroke-width':2});line('circle',{cx:x,cy:y,r:4,fill:color});prev=[x,y];}}
+ graph.append(svg,el('p','Vert : clarté mentale · Terracotta : envie de consommer','muted'));}draw();
+ const recap=block(view,'Bilan et sauvegarde');field(recap,'Bilan de la semaine',all.summary,v=>all.summary=v,'textarea');
+ recap.append(button('Exporter mon suivi (JSON)',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='ma-semaine-suivi.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}));
+ recap.append(button('Copier le bilan pour Notion',async()=>{const txt=plans.map((p,i)=>{const k='2026-12-'+String(i+7).padStart(2,'0'),v=all[k];return k+' — '+p[0]+'\n'+(v?Object.entries(v.scores).map(([m,n])=>m+': '+n).join(' · ')+'\n'+(v.moment||''):'Non renseigné')}).join('\n\n')+'\n\nBilan : '+(all.summary||'');try{await navigator.clipboard.writeText(txt);$('status').textContent='Bilan copié.'}catch{const t=el('textarea');t.value=txt;recap.append(t);t.select();}}));
+ recap.append(el('p','Les données restent dans ce navigateur. Pas de synchronisation automatique avec Notion.','muted'));
+}
+render();
+</script></body></html>
