@@ -25,6 +25,8 @@ function save() {
   try {localStorage.setItem(key,JSON.stringify(state));$('status').textContent='Modifications enregistrées dans ce navigateur.';}
   catch {$('status').textContent='Les modifications restent en mémoire jusqu’à la fermeture de cette page.';}
 }
+
+if(!state.dec09Imported){state.tasks??=[];state.culture??=[];for(const t of [{"id":"dec09-plan-0","date":"2026-12-09","title":"Redresser ma plante","done":false},{"id":"dec09-plan-1","date":"2026-12-09","title":"Ranger un peu ma chambre","done":false},{"id":"dec09-plan-2","date":"2026-12-09","title":"Prendre une douche et faire un shampooing","done":false},{"id":"dec09-plan-3","date":"2026-12-09","title":"Reprendre mon marathon de films","done":false},{"id":"dec09-plan-4","date":"2026-12-09","title":"Faire mes tresses","done":false},{"id":"dec09-plan-5","date":"2026-12-10","title":"Terminer mes tresses si nécessaire","done":false},{"id":"dec09-plan-6","date":"2026-12-10","title":"Faire mes sourcils","done":false},{"id":"dec09-plan-7","date":"2026-12-10","title":"Continuer mon marathon de films","done":false},{"id":"dec09-plan-8","date":"2026-12-10","title":"Faire une séance de sport si je me sens bien","done":false}])if(!state.tasks.some(x=>x.id===t.id||x.date===t.date&&x.title===t.title))state.tasks.push(t);for(const f of [{"id":"dec09-film-0","Titre":"Macbeth","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-1","Titre":"Priscilla","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-2","Titre":"Brokeback Mountain","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-3","Titre":"Usual Suspects","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-4","Titre":"Breakfast Club","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-5","Titre":"Orange mécanique","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-6","Titre":"Memento","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-7","Titre":"E.T.","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-8","Titre":"M le maudit","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-9","Titre":"Les Raisins de la colère","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-10","Titre":"Bonnie and Clyde","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-11","Titre":"Into the Wild","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-12","Titre":"Piège de cristal","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-13","Titre":"Le Locataire","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-14","Titre":"Boyz n the Hood","Type":"Film","Statut":"À découvrir"},{"id":"dec09-film-15","Titre":"Une vie volée","Type":"Film","Statut":"À découvrir"}])if(![...state.culture,...seed.culture].some(x=>x.Titre?.toLowerCase()===f.Titre.toLowerCase()))state.culture.push(f);state.dec09Imported=true;save();}
 function el(tag, text, className) {
   const node=document.createElement(tag);
   if(text != null) node.textContent=text;
@@ -78,11 +80,12 @@ const monthName=id=>fmt(new Date(id+'-01T12:00:00'),{month:'long',year:'numeric'
 const strip=s=>(s??'').replace(/<\/?b>/g,'').replace(/\\+\|/g,'|');
 const monthIds={'Nov 2026':'2026-11','Déc 2026':'2026-12','Jan 2027':'2027-01','Fév 2027':'2027-02','Mars 2027':'2027-03'};
 const tabs={'Semaine':week,'Projets':projects,'Objectifs':goals,'Culture':culture,'Bilans':reviews};
-let selected=new Date('2026-12-07T12:00:00'), tab='Semaine', filter='Tous les axes', month=dateKey(selected).slice(0,7), editing=null;
+let selected=new Date(), tab='Semaine', filter='Tous les axes', month=dateKey(selected).slice(0,7), editing=null;
 if(!Object.values(monthIds).includes(month)) month='2026-11';
 $('notion').href=seed.notion;
 $('hero-date').textContent=full(selected);
 function render() {
+  $('hero-date').textContent=full(selected);
   $('nav').replaceChildren();
   for(const name of Object.keys(tabs)){
     const control=button(name,()=>{tab=name;render();$('nav').querySelector('[aria-current]').focus();});
@@ -170,8 +173,8 @@ function updateWeekTotals(monday){
     const value=Number(state.days[dateKey(shift(monday,day))]?.activityMinutes);
     if(Number.isInteger(value)&&value>=0&&value<=1440) minutes+=value;
   }
-  $('film-total').textContent=filmDays.size+' / 7 jours avec au moins un film';
-  $('minutes-total').textContent=minutes+' / 30 min';
+  if($('film-total')) $('film-total').textContent=filmDays.size+' / 7 jours avec au moins un film';
+  if($('minutes-total')) $('minutes-total').textContent=minutes+' / 30 min';
 }
 function uid(){return globalThis.crypto?.randomUUID?.()??String(Date.now())+Math.random();}
 function editTask(task){
@@ -257,7 +260,7 @@ function culture(view){
     const card=block(grid);
     const local=entry.id?entry:(state.reviews[entry.url]??={});
     card.append(el('p',[entry.Type,entry['date:Date:start']].filter(Boolean).join(' · '),'meta'),el('h3',strip(entry.Titre)));
-    field(card,'Statut',local.Statut??entry.Statut,v=>{local.Statut=v;},'select',['À découvrir','En cours','Terminé']);
+    field(card,'Statut',local.Statut??entry.Statut,v=>{local.Statut=v;if(entry.id&&v==='Terminé'&&!entry['date:Date:start'])entry['date:Date:start']=dateKey(new Date());},'select',['À découvrir','En cours','Terminé']);
     const rating=field(card,'Note sur 5',local['Note sur 5']??entry['Note sur 5'],v=>{if(v===''||(v>=0&&v<=5))local['Note sur 5']=v;},'number');
     rating.min=0;rating.max=5;
     field(card,'Mon avis',local['Mon avis']??entry['Mon avis'],v=>{local['Mon avis']=v;},'textarea');
